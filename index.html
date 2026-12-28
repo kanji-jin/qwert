@@ -3,7 +3,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="한자 실험실">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;color:#302e28;background:#faf8f1;font:14px system-ui,sans-serif;overscroll-behavior:none;user-select:none}button,select,input{font:inherit;color:inherit;border:0;background:none;min-width:0}button{cursor:pointer;padding:9px 12px;border-radius:9px}button:hover{color:#a53f2c}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #99734b}b,.logo,.char{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:600}header,footer,.row,.counter{display:flex;align-items:center;justify-content:space-between;gap:6px}header{height:66px;padding:0 clamp(10px,3vw,38px);border-bottom:1px solid #ddd8ca}.logo{display:flex;align-items:center;font-size:22px;letter-spacing:1px}.seal{color:#fffbef;background:#ad4831;line-height:1;padding:6px;margin-right:9px;border-radius:6px;transform:rotate(-4deg);font-size:19px}.muted,small{color:#7b776d;font-size:12px}.counter{font-size:13px;gap:4px;font-variant-numeric:tabular-nums}.counter strong{color:#ac402c;font-size:17px}.bar{height:3px;background:#ece7db}.bar div{background:#b44933;height:100%;min-width:2px;transition:width .3s}main{height:calc(100dvh - 69px);display:flex}section{display:flex;flex-direction:column;flex:1;min-width:0}aside{width:clamp(132px,35%,365px);background:#f1ede3;border-left:1px solid #dfd9cc;display:flex;flex-direction:column;padding:16px 12px 0}#list{overflow:auto;flex:1;padding-bottom:45px;overscroll-behavior:contain;scrollbar-width:thin}input,select{width:100%;background:#fffdf7;border:1px solid #ded8cb;border-radius:9px;padding:10px;margin-bottom:7px;font-size:14px}select{background:transparent;font-size:13px}h3{font:600 12px system-ui;color:#867c6d;margin:18px 5px 5px;padding-bottom:6px;border-bottom:1px solid #ded8cb}.group{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.tile{display:flex;align-items:center;gap:10px;touch-action:pan-y;padding:6px;text-align:left}.tile b{font-size:27px;min-width:30px;text-align:center}.tile:hover,.tile.active{background:#fffaf0;color:#a83b26}.tile small{line-height:1.3;word-break:keep-all}.tile.active small{color:#aa4936}.tile.fresh b:after{content:'';position:absolute;background:#b34c32;border-radius:50%;width:5px;height:5px}#field{position:relative;flex:1;touch-action:none;isolation:isolate;background:radial-gradient(ellipse at 40% 32%,#fffef9,transparent 78%);overflow:hidden}.piece{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;gap:2px;width:82px;min-height:72px;cursor:grab;touch-action:none;padding:0;z-index:1}.piece,.piece:focus,.piece:active,.ghost{border:none;outline:0;box-shadow:none;background:transparent;border-radius:0}.piece b{font-size:36px;line-height:1.35}.piece small{text-align:center;max-width:82px;word-break:keep-all}.piece.target b,.piece:focus-visible b{color:#b44a34;transform:scale(1.13)}.ghost{position:fixed;pointer-events:none;z-index:20;color:#ae432e;opacity:.8}.appear{animation:pop .38s}@keyframes pop{0%{opacity:.2;scale:.85}70%{scale:1.08}}footer{border-top:1px solid #e8e2d5;padding:11px 14px calc(11px + env(safe-area-inset-bottom));font-size:13px}.primary{background:#395d50;color:white}.primary:hover{background:#274b40;color:white}#empty{position:absolute;top:42%;left:0;width:100%;transform:translateY(-50%);text-align:center;color:#776e60;font-size:13px;line-height:1.9;pointer-events:none}#empty strong{font-size:17px;color:#544c40}#tip{font-size:13px;line-height:1.6;padding:13px 14px;color:#60594c;background:#f5f0e3}#tip button{padding:5px 8px;color:#934330;font-weight:600}#toast{position:fixed;bottom:85px;left:calc((100% - clamp(132px,35%,365px))/2);transform:translateX(-50%);background:#314b41;color:white;z-index:9;max-width:calc(100% - 150px);width:max-content;padding:11px 16px;border-radius:12px;pointer-events:none;text-align:center;font-size:13px;line-height:1.6}dialog{color:inherit;border:1px solid #e0d9c9;background:#fcfaf4;border-radius:18px;width:min(92vw,460px);max-height:85dvh;padding:20px;overscroll-behavior:contain}dialog::backdrop{background:#28242159}dialog p,details{line-height:1.75;word-break:keep-all}summary{cursor:pointer}h2{margin:0;font-size:18px}#content button{background:#eae6d9;margin:4px}#content button.primary{background:#395d50}.char{text-align:center;font-size:66px}pre{white-space:pre-wrap;font-size:11px;overflow-wrap:anywhere}#meta{margin:0 3px 10px;font-size:13px;font-weight:600}#mode{white-space:nowrap}.desc{font-size:12px;color:#726958}#saved{font-size:11px;color:#a83b26}#empty svg{display:block;margin:0 auto 16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;color:#302e28;background:#faf8f1;font:14px system-ui,sans-serif;overscroll-behavior:none;user-select:none}button,select,input{font:inherit;color:inherit;border:0;background:none;min-width:0}button{cursor:pointer;padding:9px 12px;border-radius:9px}button:hover{color:#a53f2c}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #99734b}b,.logo,.char{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:600}header,footer,.row,.counter{display:flex;align-items:center;justify-content:space-between;gap:6px}header{height:66px;padding:0 clamp(10px,3vw,38px);border-bottom:1px solid #ddd8ca}.logo{display:flex;align-items:center;font-size:22px;letter-spacing:1px}.seal{color:#fffbef;background:#ad4831;line-height:1;padding:6px;margin-right:9px;border-radius:6px;transform:rotate(-4deg);font-size:19px}.muted,small{color:#7b776d;font-size:12px}.counter{font-size:13px;gap:4px;font-variant-numeric:tabular-nums}.counter strong{color:#ac402c;font-size:17px}.bar{height:3px;background:#ece7db}.bar div{background:#b44933;height:100%;min-width:2px;transition:width .3s}main{height:calc(100dvh - 69px);display:flex}section{display:flex;flex-direction:column;flex:1;min-width:0}aside{width:clamp(132px,35%,365px);background:#f1ede3;border-left:1px solid #dfd9cc;display:flex;flex-direction:column;padding:16px 12px 0}#list{overflow:auto;flex:1;padding-bottom:45px;overscroll-behavior:contain;scrollbar-width:thin}input,select{width:100%;background:#fffdf7;border:1px solid #ded8cb;border-radius:9px;padding:10px;margin-bottom:7px;font-size:14px}select{background:transparent;font-size:13px}h3{font:600 12px system-ui;color:#867c6d;margin:18px 5px 5px;padding-bottom:6px;border-bottom:1px solid #ded8cb}.group{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.tile{display:flex;align-items:center;gap:10px;touch-action:pan-y;padding:6px;text-align:left}.tile b{font-size:27px;min-width:30px;text-align:center}.tile:hover,.tile.active{background:#fffaf0;color:#a83b26}.tile small{line-height:1.3;word-break:keep-all}.tile.active small{color:#aa4936}.tile.fresh b:after,.piece.first-discovery b:after{content:'';position:absolute;background:#b34c32;border-radius:50%;width:5px;height:5px}#field{position:relative;flex:1;touch-action:none;isolation:isolate;background:radial-gradient(ellipse at 40% 32%,#fffef9,transparent 78%);overflow:hidden}.piece{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;gap:2px;width:82px;min-height:72px;cursor:grab;touch-action:none;padding:0;z-index:1}.piece,.piece:focus,.piece:active,.ghost{border:none;outline:0;box-shadow:none;background:transparent;border-radius:0}.piece b{font-size:36px;line-height:1.35}.piece small{text-align:center;max-width:82px;word-break:keep-all}.piece.target b,.piece:focus-visible b{color:#b44a34;transform:scale(1.13)}.ghost{position:fixed;pointer-events:none;z-index:20;color:#ae432e;opacity:.8}.appear{animation:pop .38s}@keyframes pop{0%{opacity:.2;scale:.85}70%{scale:1.08}}footer{border-top:1px solid #e8e2d5;padding:11px 14px calc(11px + env(safe-area-inset-bottom));font-size:13px}.primary{background:#395d50;color:white}.primary:hover{background:#274b40;color:white}#empty{position:absolute;top:42%;left:0;width:100%;transform:translateY(-50%);text-align:center;color:#776e60;font-size:13px;line-height:1.9;pointer-events:none}#empty strong{font-size:17px;color:#544c40}#tip{font-size:13px;line-height:1.6;padding:13px 14px;color:#60594c;background:#f5f0e3}#tip button{padding:5px 8px;color:#934330;font-weight:600}#toast{position:fixed;bottom:85px;left:calc((100% - clamp(132px,35%,365px))/2);transform:translateX(-50%);background:#314b41;color:white;z-index:9;max-width:calc(100% - 150px);width:max-content;padding:11px 16px;border-radius:12px;pointer-events:none;text-align:center;font-size:13px;line-height:1.6}dialog{color:inherit;border:1px solid #e0d9c9;background:#fcfaf4;border-radius:18px;width:min(92vw,460px);max-height:85dvh;padding:20px;overscroll-behavior:contain}dialog::backdrop{background:#28242159}dialog p,details{line-height:1.75;word-break:keep-all}summary{cursor:pointer}h2{margin:0;font-size:18px}#content button{background:#eae6d9;margin:4px}#content button.primary{background:#395d50}.char{text-align:center;font-size:66px}pre{white-space:pre-wrap;font-size:11px;overflow-wrap:anywhere}#meta{margin:0 3px 10px;font-size:13px;font-weight:600}#mode{white-space:nowrap}.desc{font-size:12px;color:#726958}#saved{font-size:11px;color:#a83b26}#empty svg{display:block;margin:0 auto 16px}
 @media(max-width:620px){header{height:57px}.logo{font-size:17px}.seal{font-size:15px;margin-right:6px}main{height:calc(100dvh - 60px)}aside{padding:11px 6px 0}.tile{gap:5px;padding:7px 3px}.tile small{font-size:11.5px}.group{display:block}.tile{width:100%}footer{padding:9px 4px calc(9px + env(safe-area-inset-bottom));gap:0}footer button{padding:10px 7px;font-size:12px}.counter{font-size:12px}.counter strong{font-size:15px}#tip{padding:9px;font-size:12px}#empty{font-size:12px}#empty strong{font-size:15px}input{font-size:16px;padding:8px 6px}input::placeholder{font-size:12px}select{padding:8px 3px}#meta{font-size:12px}.piece b{font-size:32px}.piece small{font-size:11px}}@media(max-height:440px){#empty svg{display:none}#tip{padding:4px}}
 
 /* Illustrated glyphs retain the original transparent hit area. */
@@ -283,6 +283,13 @@ footer button{flex:1;min-width:0}
 .type-slot.empty .type-face{background:#74462d;color:#c7996e;box-shadow:inset 0 3px 5px #452515a6}
 .type-slot.empty small{color:#e2bc95}
 @media(max-width:355px){.type-tray{gap:10px 3px;padding-inline:4px}.type-slot small{font-size:9px}.mission-card{padding:9px}}
+
+#modal .tier-tabs{position:sticky;top:var(--header-height);z-index:1;display:flex;justify-content:space-between;background:#faf6ec;border-bottom:1px solid #deceb9;margin:-10px 0 14px}
+#modal .tier-tabs button{position:relative;flex:1;background:none;border:0;border-radius:0;padding:0;min-height:45px;color:#7b6b57;font-size:clamp(12px,3.6vw,15px);white-space:nowrap}
+#modal .tier-tabs button[aria-selected="true"]{color:#9d432c;font-weight:750}
+.tier-tabs button[aria-selected="true"]::after{content:"";position:absolute;bottom:0;left:18%;right:18%;height:3px;background:#ac5037;border-radius:3px}
+.mission-section[hidden]{display:none}
+.mission-groups.tier-pages{display:block;max-width:600px;margin:auto}
 </style><link rel="manifest" href="./manifest.webmanifest"></head><body><svg class="icon-defs" aria-hidden="true"><symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M8.7 16c0-2.1-2.6-2.9-2.6-6a5.9 5.9 0 1 1 11.8 0c0 3.1-2.6 3.9-2.6 6zM9.3 19.4h5.4m-4.3 2.6h3.2"/></symbol><symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6.7C9.3 5 6.8 4.6 3.5 5.4v12.4c3.1-.7 5.9-.3 8.5 1.5 2.6-1.8 5.4-2.2 8.5-1.5V5.4c-3.3-.8-5.8-.4-8.5 1.3zm0 .5v11.6"/></symbol><symbol id="icon-collection" viewBox="0 0 24 24"><path d="M7 11V5.8A1.8 1.8 0 0 1 8.8 4H16a1.8 1.8 0 0 1 1.8 1.8V11M10 7.5h4.8"/><rect x="3" y="11" width="18" height="9.5" rx="2.7"/><path d="M9.8 15.3h4.4"/></symbol><symbol id="icon-missions" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 3h6a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm-1 11 2.5 2.5L16 11"/></symbol><symbol id="icon-bin" viewBox="0 0 24 24"><path d="M4 6.7h16M9.3 6.7V5.2c0-.9.6-1.4 1.4-1.4h2.6c.8 0 1.4.5 1.4 1.4v1.5M6.2 6.7l.9 11.2c.1 1.2.7 2 1.9 2h6c1.2 0 1.8-.8 1.9-2l.9-11.2M10 10.5v5.3m4-5.3v5.3"/></symbol></svg>
 <header><div id="favorites" aria-label="즐겨찾기 4칸"></div><div class="counter"><strong id="count">3</strong> / 2,135 <span id="wallet" aria-label="보유 포인트">12 P</span></div></header><div class="bar"><div id="progress"></div></div>
 <main><section><div id="tip" aria-label="조합 힌트" hidden></div><div id="field" aria-label="한자 작업대"></div>
@@ -529,6 +536,7 @@ function mix(c,p,src){
  let z=r[2],x=p.offsetLeft,y=p.offsetTop;p.remove();src?.remove();
  const fresh=!owned.has(z), material=materialKanji.has(z);
  const result=put(z,x,y);
+ if(fresh)result.classList.add("first-discovery");
  if(!material){
   if(fresh)waitingCollection.add(z);
   markCollection(result,true);
@@ -852,24 +860,26 @@ function rollCase(panel){
  });
  return Promise.all(motions.map(a=>a.finished.catch(()=>{})));
 }
-async function showNewCases(grid){
+async function showNewCases(grid,selectTier,signal){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  while(pendingCases.length&&modal.open&&grid.isConnected){
   const title=pendingCases[0];
   const panel=[...grid.querySelectorAll('.completed')].find(el=>el.dataset.title===title);
   if(!panel)return;
+  selectTier(Number(panel.parentElement.dataset.tier));
   const start=modal.scrollTop;
-  const target=Math.min(modal.scrollHeight-modal.clientHeight,Math.max(0,start+panel.getBoundingClientRect().top-(modal.clientHeight-panel.offsetHeight+56)/2));
+  const top=content.querySelector('.tier-tabs').getBoundingClientRect().bottom;
+  const target=Math.min(modal.scrollHeight-modal.clientHeight,Math.max(0,start+panel.getBoundingClientRect().top-(modal.clientHeight-panel.offsetHeight+top)/2));
   const begin=performance.now();
   while(true){
    await new Promise(requestAnimationFrame);
-   if(!modal.open||!grid.isConnected)return;
+   if(signal.aborted||!modal.open||!grid.isConnected)return;
    const t=reduced?1:Math.min(1,(performance.now()-begin)/450);
    modal.scrollTop=start+(target-start)*(1-(1-t)**3);
    if(t===1)break;
   }
   await rollCase(panel);
-  if(!modal.open||!grid.isConnected)return;
+  if(signal.aborted||!modal.open||!grid.isConnected)return;
   pendingCases.shift();
   save();
  }
@@ -877,13 +887,42 @@ async function showNewCases(grid){
 function missionView(){
 
  show('미션','',{fullScreen:true});
- const grid=node('div','mission-groups');
+ const tabs=node('nav','tier-tabs');
+ tabs.setAttribute('role','tablist');
+ tabs.setAttribute('aria-label','미션 난이도');
+ tabs.style.setProperty('--header-height',modal.querySelector('.row').offsetHeight+'px');
+ const grid=node('div','mission-groups tier-pages');
+ const autoPlay=new AbortController();
+ function selectTier(index){
+  for(const [i,button] of [...tabs.children].entries()){
+   button.setAttribute('aria-selected',String(i===index));
+   button.tabIndex=i===index?0:-1;
+   grid.children[i].hidden=i!==index;
+  }
+  modal.scrollTop=0;
+ }
  for(const [index,{level,cards}] of missionTiers.entries()){
   const section=node('section','mission-section');
   section.dataset.tier=index;
-  const levelHead=node('div','mission-level');
-  levelHead.append(node('h3','',level),node('small','',cards.filter(missionDone).length+' / '+cards.length));
-  section.append(levelHead);
+  section.id='tier-page-'+index;
+  section.setAttribute('role','tabpanel');
+  section.setAttribute('aria-labelledby','tier-tab-'+index);
+  const tab=btn(level,()=>{
+   autoPlay.abort();
+   selectTier(index);
+  });
+  tab.id='tier-tab-'+index;
+  tab.setAttribute('role','tab');
+  tab.setAttribute('aria-controls',section.id);
+  tab.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();
+   const count=missionTiers.length;
+   const next=tabs.children[(index+(e.key==='ArrowRight'?1:-1)+count)%count];
+   next.click();
+   next.focus();
+  };
+  tabs.append(tab);
   for(const {title,chars,points} of cards){
    const n=chars.filter(c=>owned.has(c)).length;
    const done=n===chars.length;
@@ -927,8 +966,9 @@ function missionView(){
   }
   grid.append(section);
  }
- content.append(grid);
- showNewCases(grid);
+ content.append(tabs,grid);
+ selectTier(0);
+ showNewCases(grid,selectTier,autoPlay.signal);
 }
 $('missions').onclick=missionView;
 
