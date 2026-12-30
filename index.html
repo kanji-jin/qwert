@@ -307,16 +307,21 @@ const rank={"火":0,"水":0,"土":0,"蒸":1,"木":1,"炎":1,"川":1,"地":1,"灰
 const missionTiers=[{"level":"입문","cards":[{"title":"오대 원소","chars":["火","水","土","風","雷"],"points":34},{"title":"강","chars":["泉","渓","川","滝","海"],"points":42},{"title":"밤길","chars":["夜","月","星","影","灯"],"points":42},{"title":"하루","chars":["暁","朝","昼","夕","夜"],"points":42},{"title":"사계절","chars":["春","夏","秋","冬"],"points":44},{"title":"숲","chars":["種","芽","木","林","森"],"points":46}]},{"level":"초급","cards":[{"title":"탈것","chars":["車","舟","船","汽","航"],"points":64},{"title":"텃밭","chars":["土","種","芽","苗","菜"],"points":64},{"title":"하늘","chars":["日","月","星","雲","虹"],"points":68},{"title":"칠요","chars":["日","月","火","水","木","金","土"],"points":60},{"title":"곡식","chars":["米","麦","豆","稲","穂"],"points":72},{"title":"집","chars":["門","戸","窓","屋","家"],"points":72},{"title":"공","chars":["鳥","鶴","鳩","蝶","蜂","蚊","蛍"],"points":76},{"title":"감정","chars":["喜","悲","怒","恐","楽"],"points":76},{"title":"오방색","chars":["青","赤","黄","白","黒"],"points":72}]},{"level":"중급","cards":[{"title":"희로애락","chars":["喜","怒","哀","楽"],"points":88},{"title":"동서남북","chars":["東","西","南","北"],"points":112},{"title":"상하좌우","chars":["上","下","左","右"],"points":112},{"title":"얼굴","chars":["目","耳","鼻","口","眉"],"points":114},{"title":"책상","chars":["紙","筆","墨","本","机"],"points":114},{"title":"음악","chars":["音","曲","楽","歌","唱"],"points":114},{"title":"발자국","chars":["足","歩","走","跳","跡"],"points":118},{"title":"해","chars":["魚","鯨","鯉","鮭","貝","亀","鴨"],"points":122}]},{"level":"고급","cards":[{"title":"과수원","chars":["桃","柿","梨","果"],"points":134},{"title":"옷","chars":["糸","針","布","縫","衣"],"points":136},{"title":"옷장","chars":["衣","帽","帯","靴","袋"],"points":136},{"title":"숫자","chars":["一","二","三","四","五","六","七","八","九","十"],"points":146},{"title":"음식","chars":["飯","粥","麺","餅","肉","卵","豆","菜","桃","柿"],"points":146},{"title":"비 우","chars":["雨","雪","雰","雲","零","雷","電","需","震","霊","霜","霧","露"],"points":152},{"title":"육","chars":["犬","猫","馬","牛","羊","鹿","熊","虎","猿","狼","象","豚","蛇","鶏"],"points":158}]},{"level":"최상급","cards":[{"title":"십간","chars":["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"],"points":164},{"title":"십이지","chars":["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"],"points":168},{"title":"사신","chars":["青龍","白虎","朱雀","玄武"],"points":180}]}];
 const hintCost=10;
 const nextHintCost=1;
-let spentPoints=0;
+let spentPoints=0, rewardOffset=null;
+const rareDiscoveries=new Set();
 const materialKanji=new Set(R.flatMap(([a,b])=>[a,b]));
 const collectionTotal=Object.keys(D).length;
 const waitingCollection=new Set();
 let pendingCases=[];
 let owned=new Set(base),log={},timer,drag=null,last='',route=null;
 try{const state=JSON.parse(localStorage.getItem(key)||localStorage.getItem('kanjiLabV4')||'null'),old=state?.chars||JSON.parse(localStorage.kanjiOwnedV2||'[]');if(Array.isArray(old))old.filter(known).forEach(c=>owned.add(c));log=state?.log||{};
+ if(Number.isSafeInteger(state?.rewardOffset)){
+   rewardOffset=state.rewardOffset;
+   if(Array.isArray(state.rareDiscoveries))for(const c of state.rareDiscoveries)if(owned.has(c))rareDiscoveries.add(c);
+ }
 if(Array.isArray(state?.pendingCases))pendingCases=[...new Set(state.pendingCases)];
 if(Array.isArray(state?.waitingCollection))state.waitingCollection.filter(c=>owned.has(c)&&!materialKanji.has(c)).forEach(c=>waitingCollection.add(c));spentPoints=Number.isSafeInteger(state?.spentPoints)&&state.spentPoints>=0?state.spentPoints:0;if(Array.isArray(state?.favorites))favorites=favorites.map((_,i)=>owned.has(state.favorites[i])&&materialKanji.has(state.favorites[i])?state.favorites[i]:null)}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify({chars:[...owned],log,favorites,spentPoints,pendingCases,waitingCollection:[...waitingCollection]}));$('saved').textContent=''}catch{$('saved').textContent='이 브라우저에서 기록을 저장할 수 없어요.'}}
+function save(){try{localStorage.setItem(key,JSON.stringify({chars:[...owned],log,favorites,spentPoints,rewardOffset,rareDiscoveries:[...rareDiscoveries],pendingCases,waitingCollection:[...waitingCollection]}));$('saved').textContent=''}catch{$('saved').textContent='이 브라우저에서 기록을 저장할 수 없어요.'}}
 function tell(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1950)}
 const count=()=>[...owned].filter(normal).length;
 function grantRescue(announce=true){
@@ -347,7 +352,7 @@ const missions=missionTiers.flatMap(group=>group.cards);
 function missionDone(mission){return mission.chars.every(c=>owned.has(c))}
 const completedCases=new Set(missions.filter(missionDone).map(m=>m.title));
 pendingCases=pendingCases.filter(title=>completedCases.has(title));
-function balance(){
+function legacyBalance(){
  let earned=12;
  for(const c of owned){
   if(!base.includes(c))earned+=3+Math.floor(rank[c]/2)+(wordCards.has(c)?8:0);
@@ -373,6 +378,16 @@ function showHintSpend(){
  ],{duration:1050,easing:'ease-out'}).finished.then(()=>cost.remove(),()=>cost.remove());
 }
 function renderPoints(){$('wallet').textContent=balance().toLocaleString('ko-KR')+' P'}
+const previousBalance=rewardOffset===null?legacyBalance():null;
+missionTiers.forEach((tier,i)=>tier.cards.forEach(m=>m.points=100*(i+1)));
+function earnedPoints(){
+ let total=12;
+ for(const c of owned)if(!base.includes(c))total+=(!materialKanji.has(c)||rareDiscoveries.has(c))?5:2;
+ for(const m of missions)if(missionDone(m))total+=m.points;
+ return total;
+}
+if(rewardOffset===null)rewardOffset=previousBalance+spentPoints-earnedPoints();
+function balance(){return Math.max(0,earnedPoints()+rewardOffset-spentPoints)}
 function refresh(announceRescue=true){
  grantRescue(announceRescue);
  for(const mission of missions){
@@ -527,11 +542,7 @@ function signalMission(c,x,y){
 }
 function mix(c,p,src){
  let a=p.dataset.c,r=map.get(pair(a,c));
- if(!r){
- tell(a+' · '+c+' 조합은 아직 없어요');
- if(owned.size<24&&tip.hidden)hint(a);
- return
- }
+ if(!r)return;
  $('toast').hidden=true;clearTimeout(timer);
  let z=r[2],x=p.offsetLeft,y=p.offsetTop;p.remove();src?.remove();
  const fresh=!owned.has(z), material=materialKanji.has(z);
@@ -543,7 +554,7 @@ function mix(c,p,src){
  }
  if(fresh){
   const before=balance();
-  owned.add(z);last=z;log[z]=a+c;refresh(material);signalMission(z,x,y);
+  owned.add(z);if(material&&!hasNewResult(z))rareDiscoveries.add(z);last=z;log[z]=a+c;refresh(material);signalMission(z,x,y);
   const gained=balance()-before;
   if(gained>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const mark=node('span','point-gain','+'+gained+' P');
